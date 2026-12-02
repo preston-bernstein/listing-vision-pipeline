@@ -3,10 +3,13 @@
 #
 #   js-validate.sh [ROOT]
 #
-# Order: package-check.mjs (package.json, lockfile, release age) -> eslint . -> npm test.
+# Order: package-check.mjs (package.json, lockfile, release age) -> eslint . -> knip (dead code) -> npm test.
 # Copy package-check.mjs to scripts/ in the project. Tools are the project's own (node_modules/.bin).
 # Every tool is checked before any step runs. A missing tool fails the gate with exit 127. Nothing is skipped.
 set -euo pipefail
+# A git hook exports GIT_DIR, GIT_INDEX_FILE and the like. A test that runs git in a temp folder would inherit them
+# and write into this repo instead, so drop git's repo-local variables before any tool runs.
+while IFS= read -r v; do unset "$v"; done < <(git rev-parse --local-env-vars 2>/dev/null || true)
 
 ROOT="${1:-.}"
 cd "$ROOT"
@@ -27,9 +30,11 @@ fi
 need_cmd node
 need_cmd npm
 need_bin eslint
+need_bin knip
 [ -f scripts/package-check.mjs ] || fail "scripts/package-check.mjs is missing (copy it from the pack templates)" 2
 
 node scripts/package-check.mjs .
 "$BIN/eslint" .
+"$BIN/knip" --no-progress
 npm test
 echo "js-validate: all checks passed"

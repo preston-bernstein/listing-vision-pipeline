@@ -15,7 +15,6 @@
   "scripts": {
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:mutation": "stryker run",
     "lint": "eslint .",
     "ingest": "tsx src/cli/ingest.ts",
     "score": "tsx src/cli/score.ts",
@@ -28,8 +27,6 @@
     "zod": "^3.22.0"
   },
   "devDependencies": {
-    "@stryker-mutator/core": "^9.6.1",
-    "@stryker-mutator/vitest-runner": "^9.6.1",
     "@types/node": "^22.10.0",
     "drizzle-kit": "1.0.0-rc.4",
     "tsx": "^4.7.0",

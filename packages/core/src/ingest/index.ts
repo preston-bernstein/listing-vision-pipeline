@@ -22,7 +22,7 @@ import { DEFAULT_FIXTURES_ROOT } from '../fixturesRoot.js';
  * effects, safe to import from a CLI wrapper (`cli/ingest.ts`) or a test.
  */
 
-export interface IngestFailure {
+interface IngestFailure {
   /** Fixtures-root-relative path of the file that failed, e.g. "thriftly/listing-004-invalid.json". */
   file: string;
   /** Human-readable description of what was wrong (Zod field errors when available). */

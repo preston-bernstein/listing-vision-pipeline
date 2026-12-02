@@ -16,11 +16,15 @@
     "test": "npm run test --workspaces --if-present",
     "check:secrets": "node scripts/check-forbidden-strings.mjs",
     "analyze": "fallow",
-    "prepare": "node scripts/install-git-hooks.mjs"
+    "prepare": "node scripts/install-git-hooks.mjs",
+    "check:package": "node scripts/package-check.mjs .",
+    "test:mutation": "stryker run"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",
     "@playwright/test": "^1.62.1",
+    "@stryker-mutator/core": "^9.6.1",
+    "@stryker-mutator/vitest-runner": "^9.6.1",
     "eslint": "^9.39.5",
     "eslint-plugin-react-hooks": "^5.2.0",
     "eslint-plugin-react-refresh": "^0.4.26",
