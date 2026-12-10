@@ -23,12 +23,12 @@
   },
   "dependencies": {
     "cheerio": "^1.0.0",
-    "drizzle-orm": "1.0.0-rc.4",
+    "drizzle-orm": "1.0.0-rc.5-ab785fc",
     "zod": "^3.22.0"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",
-    "drizzle-kit": "1.0.0-rc.4",
+    "drizzle-kit": "1.0.0-rc.5-ab785fc",
     "tsx": "^4.7.0",
     "typescript": "^5.3.0",
     "vitest": "^4.1.10"
