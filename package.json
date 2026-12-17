@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "description": "Vision-powered listing pipeline with real-time alerts",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "engines": {
     "node": ">=22.0.0"

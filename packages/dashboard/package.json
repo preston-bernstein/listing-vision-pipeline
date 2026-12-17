@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "description": "Dashboard UI for the listing vision pipeline",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "dev": "vite",

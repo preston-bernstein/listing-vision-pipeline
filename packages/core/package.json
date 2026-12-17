@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "description": "Core package for listing vision pipeline",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "exports": {
     ".": "./dist/index.js"
