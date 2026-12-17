@@ -22,6 +22,20 @@ fail() {
   exit "${2:-1}"
 }
 need() { command -v "$1" >/dev/null 2>&1 || fail "missing tool: $1 (the gate never skips a step)" 127; }
+# A finding line for an agent: <rule-id> <path>[:line] <what>; fix: <hint>.
+finding() { printf '%s %s %s; fix: %s\n' "$1" "$2" "$3" "$4" >&2; }
+# step TIER RULE HINT CMD...: run CMD unless GATE_TIER (hook, ci or nightly; default ci) is below TIER. When CMD fails, add a
+# finding line after the tool's own output and keep its exit code.
+step() {
+  local tier="$1" rule="$2" hint="$3" code
+  shift 3
+  case "${GATE_TIER:-ci}:$tier" in hook:ci | hook:nightly | ci:nightly) return 0 ;; esac
+  "$@" || {
+    code=$?
+    finding "$rule" . "$1${2:+ $2} failed (its output is above)" "$hint"
+    exit "$code"
+  }
+}
 
 in_git=0
 git rev-parse --is-inside-work-tree >/dev/null 2>&1 && in_git=1
@@ -82,7 +96,9 @@ if [ "$in_git" = 1 ]; then
     changed="$(git diff --name-status --diff-filter=MDR "$BASE" -- ':(glob)**/migrations/**' ':(glob)**/migration/**' || true)"
     if [ -n "$changed" ]; then
       echo "$changed" >&2
-      fail "applied migrations are immutable: these files exist on $BASE and were modified, renamed or deleted; add a new migration instead"
+      finding pg-migration-immutable "$(printf '%s\n' "$changed" | head -n 1 | cut -f2)" \
+        "applied migrations are immutable, and this one was modified, renamed or deleted (all of them are listed above)" "restore the file and add a new migration instead"
+      exit 1
     fi
   elif [ "${#files[@]}" -gt 0 ] && [ "${PG_ALLOW_NO_BASE:-0}" != 1 ]; then
     fail "base ref '$BASE' not found, so migration immutability cannot be checked (set PG_BASE_REF, or PG_ALLOW_NO_BASE=1 for a new repo)" 2
@@ -104,11 +120,13 @@ for f in "${files[@]}"; do
       && s !~ /primary[ \t\n]+key/ { gsub(/^[ \t\n]+/, "", $0); split($0, l, "\n"); print "  " l[1] }')"
   if [ -n "$missing" ]; then
     echo "$missing" >&2
-    fail "$f: a table has no primary key (every table needs one)"
+    finding pg-constraints "${f#./}" "a table has no primary key (the tables are listed above)" "add a primary key to every table"
+    exit 1
   fi
   # roles must not be superuser or bypass row-level security
-  if sed 's/--.*$//' "$f" | grep -Eiq '(^|[^a-z_])(superuser|bypassrls)([^a-z_]|$)'; then
-    fail "$f: grants SUPERUSER or BYPASSRLS; use NOSUPERUSER and NOBYPASSRLS for application roles"
+  if grep -Eiq '(^|[^a-z_])(superuser|bypassrls)([^a-z_]|$)' < <(sed 's/--.*$//' "$f"); then
+    finding pg-roles "${f#./}" "grants SUPERUSER or BYPASSRLS" "use NOSUPERUSER and NOBYPASSRLS for application roles"
+    exit 1
   fi
 done
 
@@ -117,10 +135,12 @@ eol="$(grep -RIEn --include='*.yml' --include='*.yaml' --include='Dockerfile*' -
   '(image:|FROM)[[:space:]]+(docker\.io/library/)?postgres:(9|10|11|12|13|14)([^0-9]|$)' . 2>/dev/null || true)"
 if [ -n "$eol" ]; then
   echo "$eol" >&2
-  fail "an image pins an end-of-life PostgreSQL major (14 or older); use a supported major"
+  finding pg-version-pinned "$(printf '%s\n' "$eol" | head -n 1 | cut -d: -f1)" "an image pins an end-of-life PostgreSQL major (14 or older)" \
+    "pin a supported major"
+  exit 1
 fi
 
 # 3. linters
-squawk "${files[@]}"
-sqlfluff lint --dialect postgres "${files[@]}"
+step hook pg-safe-migrations "fix each squawk finding above (its rule name says why the migration is unsafe)" squawk "${files[@]}"
+step ci pg-naming "fix each sqlfluff finding above (naming, layout, keywords)" sqlfluff lint --dialect postgres "${files[@]}"
 echo "pg-validate: all checks passed"

@@ -18,7 +18,7 @@ fixtures/{thriftly,secondlook,reloop}
    dashboard  read-only Hono API and React UI
 ```
 
-You can run `ingest`, `score`, `rank` and `alert` one at a time and inspect the SQLite database between steps. The dashboard uses the same `core` package, so the CLI and the UI share one data shape.
+You can run `ingest`, `score`, `rank` and `alert` one at a time and inspect the SQLite database between steps. The dashboard uses the same `core` package, so the command-line stages and the UI share one data shape.
 
 ## Run it
 
@@ -28,7 +28,7 @@ You need Node.js 22 or newer. Only `score` needs a vision endpoint: an Ollama se
 
    ```bash
    npm install
-   cp .env.example .env
+   cp config/env.example .env
    npm test
    ```
 
@@ -62,7 +62,7 @@ The routes are `GET /api/listings`, `GET /api/listings/:id`, `GET /api/images/:l
 
 ## Configuration
 
-Settings live in `.env`. See `.env.example`.
+Settings live in `.env`. See `config/env.example`.
 
 | Variable | Default | Use |
 |---|---|---|
@@ -81,7 +81,7 @@ The demo copies a private system's design, so `scripts/check-forbidden-strings.m
 ## Layout
 
 - `fixtures/`: fake sources thriftly, secondlook and reloop.
-- `packages/core/`: ingest, normalize, score, rank, alert and the CLI.
+- `packages/core/`: ingest, normalize, score, rank, alert and the command-line entry points.
 - `packages/dashboard/`: Hono API server and React/Vite client.
 - `scripts/`: the string check and the hook installer.
 - `docs/listing-vision-pipeline/`: the spec.
