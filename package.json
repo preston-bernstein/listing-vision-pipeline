@@ -18,7 +18,6 @@
     "check:secrets": "node scripts/check-forbidden-strings.mjs",
     "analyze": "fallow",
     "prepare": "node scripts/install-git-hooks.mjs",
-    "check:package": "node scripts/package-check.mjs .",
     "test:mutation": "stryker run"
   },
   "devDependencies": {
