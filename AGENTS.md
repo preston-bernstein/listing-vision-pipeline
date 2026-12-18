@@ -5,7 +5,7 @@ A public TypeScript demo: ingest fixtures, score photos with a vision model, ran
 
 ## Commands
 
-- The gates: `bash scripts/gates.sh run core shell gha writing layout repo-governance logging agent-safety supply-chain`, then `bash scripts/gates.sh run js`, `bash scripts/ts-validate.sh` and `bash scripts/pg-validate.sh`. CI and the pre-commit hook run the same list. The first run downloads the bundle pinned in `.gates-pin`.
+- The gates: `bash scripts/gates.sh run core shell gha writing layout repo-governance logging agent-safety supply-chain`, then `bash scripts/gates.sh run js ts` and `bash scripts/pg-validate.sh`. CI and the pre-commit hook run the same list. The first run downloads the bundle pinned in `.gates-pin`.
 - The tests: `npm test`. Install with `npm ci`.
 - Set up once per clone: `git config core.hooksPath .githooks` (`npm install` does it). Never commit with `--no-verify`.
 
@@ -19,7 +19,7 @@ A public TypeScript demo: ingest fixtures, score photos with a vision model, ran
 
 - Put no private hostname, IP address, internal library name or real marketplace name in this repo. It is public. `npm run check:secrets` checks this.
 - A behavior change ships with a test that fails without it.
-- `scripts/ts-validate.sh` and `pg-validate.sh` are copies of pack files. Update them by copying, never by editing.
+- `scripts/pg-validate.sh` is a copy of a pack file. Update it by copying, never by editing.
 - This repo uses SQLite through Drizzle. If a Postgres migration appears, never edit an applied one, and start each with `set lock_timeout`.
 - Do not add a dependency without asking. Do not add install scripts. Do not edit the ESLint config or `.npmrc` to make a run pass.
 - Never edit a limit or a gate to make a run pass. Fix the code.
