@@ -53,7 +53,7 @@ jobs:
           node-version: "22"
           package-manager-cache: false
       - name: Install the gate tools
-        run: bash scripts/gates.sh install core shell gha writing docker logging
+        run: bash scripts/gates.sh install core shell gha writing docker logging js
       - name: Install gitleaks and seed the trivy DB
         # The supply-chain gate scans offline: it needs gitleaks on PATH and a trivy DB under 14 days old.
         run: |
@@ -73,6 +73,7 @@ jobs:
         run: npm ci
       - name: Run the JavaScript, TypeScript and Postgres gates
         run: |
-          for gate in js ts pg; do
+          bash scripts/gates.sh run js
+          for gate in ts pg; do
             bash "scripts/${gate}-validate.sh"
           done
