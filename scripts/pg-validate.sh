@@ -17,6 +17,12 @@ ROOT="${1:-.}"
 cd "$ROOT"
 BASE="${PG_BASE_REF:-origin/main}"
 
+# glob_regex GLOB: an anchored regex for an allow-file glob (`*` any run, `?` one character, the rest literal). Used instead of
+# `case $path in $glob)`, which ShellCheck flags (SC2254) because it cannot tell a glob from a mistake.
+glob_regex() {
+  printf '^%s$' "$(printf '%s' "$1" | sed -e 's/[.+(){}|^$\\]/\\&/g' -e 's/\*/.*/g' -e 's/?/./g')"
+}
+
 fail() {
   echo "pg-validate: $*" >&2
   exit "${2:-1}"
@@ -55,15 +61,14 @@ if [ -f .pg-allow ]; then
     case "$line" in "" | "#"*) continue ;; esac
     read -r glob reason <<<"$line"
     [ -n "${reason:-}" ] || fail ".pg-allow:$n: needs '<glob> <reason>', the reason is required" 2
-    pg_skip+=("$glob")
+    pg_skip+=("$(glob_regex "$glob")")
   done <.pg-allow
   kept=()
   for f in "${files[@]+"${files[@]}"}"; do
     rel="${f#./}"
     skip=0
     for g in "${pg_skip[@]+"${pg_skip[@]}"}"; do
-      # shellcheck disable=SC2254 # the glob comes from .pg-allow on purpose
-      case "$rel" in $g) skip=1 ;; esac
+      if [[ $rel =~ $g ]]; then skip=1; fi
     done
     [ "$skip" = 1 ] || kept+=("$f")
   done
