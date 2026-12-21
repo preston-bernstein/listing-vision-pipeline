@@ -1,0 +1,11 @@
+# Paths where a mistake costs the most. A change that touches `high` needs a human review.
+high:
+  - ".github/**"
+  - ".githooks/**"
+  - "packages/core/drizzle/**"
+  - "packages/core/src/db/**"
+  - "packages/core/src/alert/sendAlert.ts"
+  - "scripts/**"
+medium:
+  - "packages/core/src/**"
+  - "packages/dashboard/server/**"

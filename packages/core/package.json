@@ -15,7 +15,7 @@
   ],
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "test": "vitest run",
+    "test": "vitest run --coverage.enabled --coverage.provider=v8 --coverage.reporter=json --coverage.reportsDirectory=coverage",
     "lint": "eslint .",
     "ingest": "tsx src/cli/ingest.ts",
     "score": "tsx src/cli/score.ts",
