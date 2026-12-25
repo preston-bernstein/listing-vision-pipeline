@@ -40,3 +40,4 @@ packages/dashboard/e2e/.tmp/
 .stryker-tmp/
 reports/
 .fallow/
+coverage/
