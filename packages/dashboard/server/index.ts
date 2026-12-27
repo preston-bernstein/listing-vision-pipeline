@@ -21,7 +21,7 @@ app.get('/health', (c) => c.json({ ok: true }));
 // escape as an uncaught exception.
 const listingsQuerySchema = z.object({
   limit: z.coerce
-    .number({ invalid_type_error: 'limit must be an integer' })
+    .number({ error: 'limit must be an integer' })
     .int('limit must be an integer')
     .min(
       RANK_LIMIT_BOUNDS.min,
@@ -33,9 +33,7 @@ const listingsQuerySchema = z.object({
     )
     .default(RANK_LIMIT_BOUNDS.default),
   source: z.enum(SOURCES, {
-    errorMap: () => ({
-      message: `source must be one of: ${SOURCES.join(', ')}`,
-    }),
+    error: `source must be one of: ${SOURCES.join(', ')}`,
   }).optional(),
 });
 
@@ -49,7 +47,7 @@ app.get('/api/listings', async (c) => {
     return c.json(
       {
         error: 'invalid query parameters',
-        details: parsed.error.flatten().fieldErrors,
+        details: z.flattenError(parsed.error).fieldErrors,
       },
       400,
     );
