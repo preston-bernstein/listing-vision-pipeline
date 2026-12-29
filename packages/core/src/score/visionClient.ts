@@ -132,7 +132,7 @@ async function readImageAsBase64(imagePath: string, fixturesRoot: string): Promi
  * endpoint path, request body shape, response schema, and the label used in the shape-mismatch
  * error message.
  */
-async function postChatAndParse<Schema extends z.ZodTypeAny>(
+async function postChatAndParse<Schema extends z.ZodType>(
   url: string,
   body: unknown,
   schema: Schema,
