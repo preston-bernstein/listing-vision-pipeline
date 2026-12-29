@@ -26,13 +26,13 @@
     "css-select": "^7.0.0",
     "domhandler": "^6.0.1",
     "domutils": "^4.1.2",
-    "drizzle-orm": "1.0.0-rc.5-ab785fc",
+    "drizzle-orm": "1.0.0-rc.6",
     "htmlparser2": "^12.0.0",
     "zod": "^4.0.0"
   },
   "devDependencies": {
     "@types/node": "^26.0.0",
-    "drizzle-kit": "1.0.0-rc.5-ab785fc",
+    "drizzle-kit": "1.0.0-rc.6",
     "tsx": "^4.7.0",
     "typescript": "^7.0.0",
     "vitest": "^5.0.0"

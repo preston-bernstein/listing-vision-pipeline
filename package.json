@@ -14,7 +14,7 @@
   "scripts": {
     "lint": "eslint .",
     "typecheck": "npm run typecheck --workspaces --if-present",
-    "test": "node scripts/check-dep-floors.mjs && node --test scripts/check-forbidden-strings.test.mjs && npm run test --workspaces --if-present",
+    "test": "node scripts/check-dep-floors.mjs && node --test scripts/check-forbidden-strings.test.mjs scripts/check-no-snapshot.test.mjs && npm run test --workspaces --if-present",
     "check:secrets": "node scripts/check-forbidden-strings.mjs",
     "analyze": "fallow",
     "prepare": "node scripts/install-git-hooks.mjs",
