@@ -30,7 +30,8 @@ const INTERNAL_PORT_BASE = 11430;
 const INTERNAL_PORT_OFFSETS = [5, 6, 7];
 
 const PRIVATE_NETWORK_PATTERNS = [
-  new RegExp(TEN_NET_SOURCE),
+  // Not followed by another dot: a version range ("vX..vY") is not an address.
+  new RegExp(`${TEN_NET_SOURCE}(?!\\.)`),
   new RegExp(RFC1918_B_SOURCE),
   RFC1918_C,
   CGNAT_RANGE,
