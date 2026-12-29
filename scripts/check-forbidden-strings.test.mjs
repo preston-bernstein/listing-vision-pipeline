@@ -25,6 +25,10 @@ test('a version range link is not a private address', () => {
   assert.equal(scanRepoWithMessage(`compare/v${prefix}..v10.0.1`), 0);
 });
 
+test('a placeholder with no host number is not an address', () => {
+  assert.equal(scanRepoWithMessage(`read as ${prefix}x`), 0);
+});
+
 test('a private address is still rejected', () => {
   assert.equal(scanRepoWithMessage(`host ${prefix}5`), 1);
 });
