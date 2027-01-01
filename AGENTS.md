@@ -22,3 +22,8 @@ A public TypeScript demo: ingest fixtures, score photos with a vision model, ran
 - This repo uses SQLite through Drizzle. If a Postgres migration appears, never edit an applied one, and start each with `set lock_timeout`.
 - Do not add a dependency without asking. Do not add install scripts. Do not edit the ESLint config or `.npmrc` to make a run pass.
 - Never edit a limit or a gate to make a run pass. Fix the code.
+
+## React pack overrides
+
+- `layout-domain-first`, `layout-public-api`: the dashboard client stays flat. It is one screen, and `layout-depth` leaves no room for folders under `packages/dashboard/client/src/`. The boundary rules are configured but match no folder.
+- `server-state-query-only`: `packages/dashboard/client/src/listingsApi.ts` is the api layer and the only file that calls `fetch`. Its hook is hand-written. TanStack Query is not a dependency here; ask before you add it.
