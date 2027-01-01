@@ -3,6 +3,14 @@ import tseslint from 'typescript-eslint';
 import reactHooks from 'eslint-plugin-react-hooks';
 import reactRefresh from 'eslint-plugin-react-refresh';
 import globals from 'globals';
+import boundaryRules from './eslint/eslint.boundaries.mjs';
+import clientStateRules from './eslint/eslint.client-state.mjs';
+import serverStateRules from './eslint/eslint.server-state.mjs';
+
+// The react-frontend pack templates match `src/**`, so they apply from the dashboard client.
+const reactPackRules = [...boundaryRules, ...clientStateRules, ...serverStateRules].map(
+  (block) => ({ ...block, basePath: 'packages/dashboard/client' }),
+);
 
 export default tseslint.config(
   {
@@ -53,4 +61,5 @@ export default tseslint.config(
       ],
     },
   },
+  ...reactPackRules,
 );

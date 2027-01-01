@@ -14,7 +14,7 @@
   "scripts": {
     "lint": "eslint .",
     "typecheck": "npm run typecheck --workspaces --if-present",
-    "test": "node scripts/check-dep-floors.mjs && node --test scripts/check-forbidden-strings.test.mjs scripts/check-no-snapshot.test.mjs && npm run test --workspaces --if-present",
+    "test": "node scripts/check-dep-floors.mjs && node --test scripts/check-forbidden-strings.test.mjs scripts/check-no-snapshot.test.mjs scripts/check-react-rules.test.mjs && npm run test --workspaces --if-present",
     "check:secrets": "node scripts/check-forbidden-strings.mjs",
     "analyze": "fallow",
     "prepare": "node scripts/install-git-hooks.mjs",
@@ -28,6 +28,7 @@
     "@vitest/coverage-v8": "^5.0.0",
     "dependency-cruiser": "^18.9.1",
     "eslint": "^10.0.0",
+    "eslint-plugin-boundaries": "^6.0.2",
     "eslint-plugin-react-hooks": "^7.0.0",
     "eslint-plugin-react-refresh": "^0.5.0",
     "fallow": "^4.0.0",
