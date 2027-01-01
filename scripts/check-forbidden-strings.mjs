@@ -188,8 +188,12 @@ function trackDiffHeader(line, state) {
   return null;
 }
 
+// Object ids are not content, and a hex id can hold a port number by chance. Message
+// lines are indented and diff lines start with "+" or "-", so neither can match this.
+const OBJECT_ID_HEADER = /^(commit [0-9a-f]{40,64}|Merge:( [0-9a-f]+)+)$/;
+
 function isDiffMetadataLine(line) {
-  return line.startsWith('diff --git ') || line.startsWith('index ');
+  return line.startsWith('diff --git ') || line.startsWith('index ') || OBJECT_ID_HEADER.test(line);
 }
 
 /** Finds forbidden-pattern hits in one diff content line, tagged with its commit/file. */
